@@ -149,6 +149,11 @@ export async function uploadFile(
       },
       body: file,
     });
+  // WebKit may fail to persist Blob objects in a private IndexedDB store.
+  // Read before opening the transaction so both records commit together.
+  const bytes = await file.arrayBuffer();
+  if (bytes.byteLength !== file.size)
+    throw new Error("Не удалось прочитать файл целиком.");
   const row = {
     id: crypto.randomUUID(),
     name: file.name,
@@ -157,10 +162,7 @@ export async function uploadFile(
   };
   return local<StoredFile>("files", true, (s, tx, done) => {
     s.add({ ...row, projectId });
-    tx.objectStore("content").add(
-      file.slice(0, file.size, "application/octet-stream"),
-      row.id,
-    );
+    tx.objectStore("content").add(bytes, row.id);
     done(row);
   });
 }
@@ -181,7 +183,13 @@ async function localFile(projectId: string, fileId: string, drop: boolean) {
         done(null);
       } else {
         const data = content.get(fileId);
-        data.onsuccess = () => done(data.result);
+        // Previously saved demo files are stored as Blobs.
+        data.onsuccess = () =>
+          done(
+            data.result instanceof ArrayBuffer
+              ? new Blob([data.result], { type: "application/octet-stream" })
+              : data.result,
+          );
       }
     };
   });
