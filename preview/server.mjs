@@ -1,6 +1,7 @@
 import http from "node:http";
+import { createStorage } from "./storage.mjs";
 import { createReadStream, readdirSync, statSync } from "node:fs";
-import { extname, join, resolve, sep } from "node:path";
+import { extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { createGzip } from "node:zlib";
 import { pipeline } from "node:stream";
 
@@ -54,6 +55,103 @@ function json(res, status, value) {
   res.end(JSON.stringify(value));
 }
 
+const storagePath = live && process.argv[5] ? resolve(process.argv[5]) : null;
+const fromRoot = storagePath ? relative(root, storagePath) : "";
+if (
+  live &&
+  (!storagePath ||
+    !(
+      isAbsolute(fromRoot) ||
+      fromRoot === ".." ||
+      fromRoot.startsWith(".." + sep)
+    ))
+)
+  throw new Error("Укажите отдельную папку хранилища вне сайта.");
+const storage = live ? createStorage(storagePath) : null;
+
+// Each request must pass the same owner session and project check as a card.
+// Do not forward file data, names or message content to the existing CRM.
+async function projectRequest(req, res, match) {
+  const reject = (status, error) => {
+    req.resume();
+    if (!res.headersSent && !res.destroyed) json(res, status, { error });
+  };
+  const origin = "http://" + workspaceHost;
+  if (
+    !storage ||
+    (req.headers.origin && req.headers.origin !== origin) ||
+    (req.method !== "GET" && req.headers.origin !== origin) ||
+    (req.headers["sec-fetch-site"] &&
+      !["same-origin", "none"].includes(req.headers["sec-fetch-site"]))
+  ) {
+    return reject(403, "Доступ запрещён.");
+  }
+  if (!["GET", "POST", "PATCH", "DELETE"].includes(req.method))
+    return reject(405, "Действие недоступно.");
+  let id, parts;
+  try {
+    id = decodeURIComponent(match[1]);
+    parts = match[2].split("/").map((v) => decodeURIComponent(v));
+  } catch {
+    return reject(400, "Некорректный путь.");
+  }
+  if (
+    !/^[a-z0-9а-яё_-]{1,255}$/iu.test(id) ||
+    parts.some((part) => !/^[a-z0-9-]{1,64}$/i.test(part))
+  )
+    return reject(400, "Неверный адрес.");
+  if (!req.headers.cookie) return reject(401, "Войдите в CRM.");
+  try {
+    const { status, project } = await checkProject(id, req.headers.cookie);
+    if (status === 401) return reject(401, "Войдите в CRM.");
+    if (status === 404) return reject(404, "Проект не найден.");
+    if (status === 403) return reject(403, "Доступ запрещён.");
+    if (status !== 200)
+      return reject(502, "Не удалось проверить доступ к проекту.");
+    if (project?.id !== id || typeof project.archived !== "boolean")
+      return reject(403, "Не удалось подтвердить проект.");
+    if (!res.destroyed) await storage(req, res, id, parts, project.archived);
+  } catch {
+    return reject(502, "Нет связи с хранилищем проекта.");
+  }
+}
+
+function checkProject(id, cookie) {
+  return new Promise((resolve, reject) => {
+    const r = http.get(
+      {
+        host: "127.0.0.1",
+        port: 13418,
+        path: "/api/projects/" + encodeURIComponent(id),
+        headers: { Host: workspaceHost, Cookie: cookie },
+        timeout: 24000,
+      },
+      (response) => {
+        let data = "";
+        response.setEncoding("utf8");
+        response.on("error", reject);
+        response.on("data", (part) => {
+          data += part;
+          if (data.length > 128 * 1024)
+            response.destroy(new Error("Размер карточки"));
+        });
+        response.on("end", () => {
+          try {
+            resolve({
+              status: response.statusCode,
+              project: response.statusCode === 200 ? JSON.parse(data) : null,
+            });
+          } catch (e) {
+            reject(e);
+          }
+        });
+      },
+    );
+    r.on("timeout", () => r.destroy(new Error("timeout")));
+    r.on("error", reject);
+  });
+}
+
 function api(req, res) {
   if (!live) {
     if (req.method === "GET" && req.url === "/api/session")
@@ -62,6 +160,11 @@ function api(req, res) {
       error: "В демо доступ к рабочим проектам закрыт.",
     });
   }
+  const match =
+    /^\/api\/projects\/([^/?#]+)\/((?:threads|files)(?:\/[^/?#]+){0,2})$/.exec(
+      req.url,
+    );
+  if (match) return projectRequest(req, res, match);
   if (!/^\/api\/(login|logout|session|projects(?:\/[^/?#]+)?)$/.test(req.url))
     return json(res, 404, { error: "Раздел не найден." });
   if (!["GET", "PATCH", "POST"].includes(req.method))
@@ -134,7 +237,11 @@ const server = http.createServer((req, res) => {
   } catch {
     return res.writeHead(400).end();
   }
-  if (["/", "/apps/kanban/", "/apps/ai-chat/", "/dashboard/crm/"].includes(key))
+  if (key === "/apps/ai-chat/" || key === "/chats/")
+    return res.writeHead(302, { Location: "/projects/#/chats" }).end();
+  if (key === "/files/")
+    return res.writeHead(302, { Location: "/projects/#/files" }).end();
+  if (["/", "/apps/kanban/", "/dashboard/crm/"].includes(key))
     return res.writeHead(302, { Location: "/projects/" }).end();
   if (key.endsWith("/")) key += "index.html";
   let entry = files.get(key) || files.get(key + "/index.html");

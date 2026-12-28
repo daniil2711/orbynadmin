@@ -152,3 +152,16 @@ test("Ошибки не раскрывают содержимое ответа, 
   }
   assert.equal(hits.length, 6);
 });
+
+test("Архивная карточка доступна для чтения и восстановления", async t => {
+  const { api, credentials, hits } = await mock(t, ({ hit, answer }) => {
+    if (hit.method === "GET") return answer(200, { card: { ...row, archived: true } });
+    if (hit.path === route + "/archive") return answer(200, { ...row, archived: false });
+    return answer(500, {});
+  });
+  const session = await api.login(...credentials);
+  await assert.rejects(api.update(session, row.id, { next: "Согласовать" }), status(403));
+  await assert.rejects(api.update(session, row.id, { amount: 100 }), status(403));
+  assert.equal((await api.update(session, row.id, { archived: false })).archived, false);
+  assert.deepEqual(hits.map(h => h.method), ["GET", "GET", "POST"]);
+});

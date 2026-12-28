@@ -192,8 +192,9 @@ export function createBridge(origin) {
         return asProject(await request(session, path + "/archive", { archived: body.archived }), id);
       }
       const patch = changes(body);
+      const existing = await get(session, id);
+      if (existing.archived) throw problem(403, "Сначала верните проект из архива.");
       if (moneyFields.some(key => Object.hasOwn(patch, key))) {
-        const existing = await get(session, id);
         for (const key of moneyFields) {
           if (!Object.hasOwn(patch, key) || !existing[key + "Text"]) continue;
           if (Number(patch[key]) !== existing[key]) {

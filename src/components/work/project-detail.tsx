@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import {
   Archive,
   ArchiveRestore,
+  FolderOpen,
+  MessagesSquare,
   ArrowRight,
   LoaderCircle,
   Pencil,
@@ -36,6 +38,7 @@ import { money, stageLabel, type Project } from "@/lib/work";
 
 type Props = {
   project: Project;
+  onSection: (section: "chats" | "files") => void;
   onEdit: (p: Project) => void;
   onClose: () => void;
   onArchive: (p: Project) => Promise<void>;
@@ -123,6 +126,7 @@ export function ProjectDetail({
   onEdit,
   onClose,
   onArchive,
+  onSection,
   live,
 }: Props) {
   const [error, setError] = useState("");
@@ -204,6 +208,26 @@ export function ProjectDetail({
             <h2 className="text-xl leading-snug font-semibold tracking-tight">
               {name}
             </h2>
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                variant="outline"
+                disabled={saving}
+                className="h-11"
+                onClick={() => onSection("chats")}
+              >
+                <MessagesSquare />
+                Чаты
+              </Button>
+              <Button
+                variant="outline"
+                disabled={saving}
+                className="h-11"
+                onClick={() => onSection("files")}
+              >
+                <FolderOpen />
+                Файлы
+              </Button>
+            </div>
           </div>
 
           <section className="space-y-1.5 rounded-lg bg-primary/5 p-3.5 ring-1 ring-primary/10">

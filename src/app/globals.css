@@ -174,17 +174,20 @@
   }
 }
 :root {
-  --primary:#5944d6;
-  --ring:#7665df;
+  --background:#f7f8fa;
+  --foreground:#17191d;
+  --primary:#202328;
+  --ring:#648500;
   --muted-foreground:#596174;
   --border:#e2e5ec;
   --input:#d7dce5;
   --radius:.75rem;
-  --muted:#f2f3f8;
+  --muted:#eef0f3;
 }
 .dark {
-  --primary:#b0a5ff;
-  --ring:#a497ff;
+  --primary:#c3f865;
+  --foreground:#f5f6f8;
+  --ring:#bae461;
   --muted-foreground:#aeb6c4;
   --muted:#282932;
   --background:#131419;
@@ -192,7 +195,7 @@
   --border:#353842;
   --input:#434653;
 }
-.workspace{margin-inline:auto;width:min(1280px,calc(100% - clamp(28px,6vw,88px)))}
+.workspace{margin-inline:auto;width:min(1400px,calc(100% - clamp(28px,5vw,80px)))}
 button:not(:disabled),select{cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 @media (max-width:410px){

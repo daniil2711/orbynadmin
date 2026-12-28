@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import {
   Eye,
@@ -24,18 +25,18 @@ import {
 } from "@/components/ui/dialog";
 import { api, type Session } from "@/lib/projects";
 
-export function Brand() {
+export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-2 font-semibold text-lg tracking-tight whitespace-nowrap">
-      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden>
-        <rect width="40" height="40" rx="12" fill="#5944d6" />
-        <path
-          d="M11 12h11a7 7 0 0 1 0 14h-3l3-5a2 2 0 1 0 0-4H8zM13 20h5l-5 9H8z"
-          fill="white"
-        />
-      </svg>
-      Dev-CRM
-    </div>
+    <span className="inline-flex items-center gap-2.5 font-semibold text-lg tracking-tight whitespace-nowrap">
+      <Image
+        src="/brand.png"
+        width={34}
+        height={34}
+        alt={compact ? "Dev-CRM" : ""}
+        className="rounded-[10px]"
+      />
+      {!compact && "Dev-CRM"}
+    </span>
   );
 }
 
@@ -129,7 +130,7 @@ export function Login({ onLogin }: { onLogin: (s: Session) => void }) {
         </div>
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
-            Вход в проекты
+            Вход в Dev-CRM
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Используйте логин и пароль действующей CRM.

@@ -1,4 +1,4 @@
-import type { Project, ProjectFields } from "./work";
+import { localDate, type Project, type ProjectFields } from "./work";
 
 const storage = "work.demo.ru.1";
 const demo: Project[] = [
@@ -49,9 +49,9 @@ const demo: Project[] = [
   },
   {
     id: "seo",
-    project: "Продвижение магазина",
+    project: "Витрина магазина",
     client: "Магазин «Маяк»",
-    type: "Реклама",
+    type: "Сайт",
     stage: "предоплата",
     progress: "Счёт отправлен.",
     next: "Проверить оплату",
@@ -81,7 +81,21 @@ const demo: Project[] = [
 
 export function demoProjects(): Project[] {
   const data = localStorage.getItem(storage);
-  if (!data) return demo;
+  if (!data) {
+    const offsets: Record<string, number> = {
+      site: 0,
+      stock: 2,
+      catalog: 5,
+      seo: -1,
+    };
+    const today = new Date();
+    return demo.map((p) => {
+      if (!Object.hasOwn(offsets, p.id)) return p;
+      const due = new Date(today);
+      due.setDate(due.getDate() + offsets[p.id]);
+      return { ...p, deadline: localDate(due) };
+    });
+  }
   const parsed = JSON.parse(data);
   if (!Array.isArray(parsed)) throw new Error("Не удалось загрузить примеры.");
   return parsed;
@@ -145,6 +159,8 @@ export function changed(data: ProjectFields, old?: Project | null) {
   const entries = Object.entries(data).filter(([key, value]) => {
     const field = key as keyof ProjectFields;
     if (field === "tags" || old?.[field] === value) return false;
+    if (field === "deadline" && (value == null || (!old?.deadline && !value)))
+      return false;
     if (
       (field === "amount" && old?.amountText) ||
       (field === "paid" && old?.paidText)

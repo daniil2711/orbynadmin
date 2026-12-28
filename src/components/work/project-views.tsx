@@ -4,6 +4,7 @@ import {
   Archive,
   ArrowDown,
   ArrowUp,
+  CalendarDays,
   CornerDownRight,
   Pencil,
 } from "lucide-react";
@@ -19,7 +20,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { money, stageLabel, stages, type Project } from "@/lib/work";
+import {
+  isDeadlineDate,
+  money,
+  stageLabel,
+  stages,
+  type Project,
+} from "@/lib/work";
 
 type Props = {
   projects: Project[];
@@ -121,25 +128,55 @@ function Edit({ project, onEdit }: Omit<RowProps, "onOpen">) {
   );
 }
 
+const deadlineFormat = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function Deadline({ value }: { value?: string }) {
+  const deadline = value?.trim();
+  if (!deadline || /^[-–—]+$/.test(deadline)) return null;
+  return (
+    <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+      <CalendarDays className="size-3.5 shrink-0" aria-hidden />
+      <span className="sr-only">Срок проекта</span>
+      {isDeadlineDate(deadline) ? (
+        <time dateTime={deadline}>
+          {deadlineFormat.format(new Date(deadline))}
+        </time>
+      ) : (
+        <span className="truncate" title={deadline}>
+          {deadline}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function NextStep({ project: p }: { project: Project }) {
   const step = p.next?.trim();
   return (
-    <div className="flex min-w-0 items-start gap-1.5 text-sm leading-5 whitespace-normal">
-      {step && (
-        <CornerDownRight
-          aria-hidden
-          className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-        />
-      )}
-      <span
-        className={cn(
-          "line-clamp-2 [overflow-wrap:anywhere]",
-          !step && "text-muted-foreground",
+    <div className="min-w-0">
+      <div className="flex min-w-0 items-start gap-1.5 text-sm leading-5 whitespace-normal">
+        {step && (
+          <CornerDownRight
+            aria-hidden
+            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+          />
         )}
-      >
-        {step ||
-          (p.stage === "готово" ? "Завершён" : "Следующий шаг не указан")}
-      </span>
+        <span
+          className={cn(
+            "line-clamp-2 [overflow-wrap:anywhere]",
+            !step && "text-muted-foreground",
+          )}
+        >
+          {step ||
+            (p.stage === "готово" ? "Завершён" : "Следующий шаг не указан")}
+        </span>
+      </div>
+      <Deadline value={p.deadline} />
     </div>
   );
 }

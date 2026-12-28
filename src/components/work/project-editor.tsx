@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ChevronDown, LoaderCircle, X } from "lucide-react";
 import {
+  isDeadlineDate,
   money,
   stageLabel,
   stages,
@@ -34,6 +35,7 @@ import {
 type Props = {
   project: Project | null;
   live?: boolean;
+  initialClient?: string;
   onClose: () => void;
   onSave: (value: ProjectFields) => Promise<void>;
 };
@@ -54,6 +56,7 @@ function initialDraft(p: Project | null) {
     priority: String(p?.priority || 2),
     progress: p?.progress ?? "",
     next: p?.next ?? "",
+    deadline: p?.deadline ?? "",
     amount: p?.amount ? String(p.amount).replace(".", ",") : "",
     paid: p?.paid ? String(p.paid).replace(".", ",") : "",
     tags: p?.tags.join(", ") ?? "",
@@ -76,11 +79,19 @@ function singleLine(text: string) {
 export function ProjectEditor({
   project,
   live = false,
+  initialClient = "",
   onClose,
   onSave,
 }: Props) {
-  const [initial] = useState(() => initialDraft(project));
+  const [initial] = useState(() => ({
+    ...initialDraft(project),
+    client: project?.client ?? initialClient,
+  }));
   const [draft, setDraft] = useState(initial);
+  const legacyDeadline =
+    Boolean(initial.deadline) && !isDeadlineDate(initial.deadline);
+  const [savedText, setSavedText] = useState<string | null>(null);
+  const textDeadline = legacyDeadline && savedText === null;
   const [saving, setSaving] = useState(false);
   const [confirmClose, setConfirmClose] = useState(false);
   const [error, setError] = useState("");
@@ -148,8 +159,20 @@ export function ProjectEditor({
       return;
     }
 
-    const text = (key: "project" | "client" | "type" | "progress" | "next") =>
-      draft[key] === initial[key] ? initial[key] : singleLine(draft[key]);
+    const deadlineInput =
+      event.currentTarget.querySelector<HTMLInputElement>("#edit-deadline");
+    if (!textDeadline && deadlineInput && !deadlineInput.validity.valid) {
+      setError(
+        savedText
+          ? "Выберите дату или верните текстовый срок."
+          : "Укажите дату полностью или очистите поле срока.",
+      );
+      deadlineInput.focus();
+      return;
+    }
+    const text = (
+      key: "project" | "client" | "type" | "progress" | "next" | "deadline",
+    ) => (draft[key] === initial[key] ? initial[key] : singleLine(draft[key]));
     const tags =
       live || draft.tags === initial.tags
         ? (project?.tags ?? [])
@@ -173,6 +196,9 @@ export function ProjectEditor({
         priority: Number(draft.priority),
         progress: text("progress"),
         next: text("next"),
+        ...(draft.deadline !== initial.deadline && {
+          deadline: text("deadline"),
+        }),
         amount,
         paid,
         tags,
@@ -305,11 +331,37 @@ export function ProjectEditor({
                     placeholder={
                       key === "client"
                         ? "Имя или компания"
-                        : "Сайт, 1С, реклама"
+                        : "Сайт, 1С, аналитика"
                     }
                   />
                 </div>
               ))}
+              <div className="col-span-2 grid min-w-0 gap-2">
+                <Label htmlFor="edit-deadline">Срок проекта</Label>
+                <div className="flex min-w-0 flex-col gap-2 sm:flex-row">
+                  <Input
+                    {...field("deadline")}
+                    required={Boolean(savedText)}
+                    type={textDeadline ? "text" : "date"}
+                    max={textDeadline ? undefined : "9999-12-31"}
+                    className="h-11 min-w-0 sm:flex-1 md:h-10 dark:[color-scheme:dark]"
+                  />
+                  {legacyDeadline && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-11 px-3 md:h-10"
+                      onClick={() => {
+                        setSavedText(textDeadline ? draft.deadline : null);
+                        setDraft({ ...draft, deadline: savedText ?? "" });
+                        setError("");
+                      }}
+                    >
+                      {textDeadline ? "Выбрать дату" : "Вернуть текст"}
+                    </Button>
+                  )}
+                </div>
+              </div>
               {(["progress", "next"] as const).map((key) => (
                 <div key={key} className="col-span-2 grid min-w-0 gap-2">
                   <Label htmlFor={"edit-" + key}>
