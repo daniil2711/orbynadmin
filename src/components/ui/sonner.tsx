@@ -9,6 +9,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
 
   return (
     <Sonner
+      containerAriaLabel="Уведомления"
+      closeButton={false}
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       icons={{
