@@ -231,7 +231,7 @@ export default function EcommercePage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{p.name}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {p.category} · {p.sold.toLocaleString()} sold
+                      {p.category} — {p.sold.toLocaleString()} sold
                     </p>
                   </div>
                   <div className="shrink-0 text-right">

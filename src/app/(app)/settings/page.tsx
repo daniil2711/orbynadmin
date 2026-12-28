@@ -89,7 +89,7 @@ const notificationPrefs = [
 const sessions = [
   {
     id: "s1",
-    device: "MacBook Pro · Chrome",
+    device: "MacBook Pro — Chrome",
     location: "San Francisco, US",
     last: "Active now",
     current: true,
@@ -97,7 +97,7 @@ const sessions = [
   },
   {
     id: "s2",
-    device: "iPhone 15 · Safari",
+    device: "iPhone 15 — Safari",
     location: "San Francisco, US",
     last: "2 hours ago",
     current: false,
@@ -105,7 +105,7 @@ const sessions = [
   },
   {
     id: "s3",
-    device: "Windows PC · Edge",
+    device: "Windows PC — Edge",
     location: "London, UK",
     last: "Yesterday",
     current: false,
@@ -384,7 +384,7 @@ export default function SettingsPage() {
                       )}
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      {s.location} · {s.last}
+                      {s.location} — {s.last}
                     </p>
                   </div>
                   {!s.current && (
@@ -565,7 +565,7 @@ export default function SettingsPage() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={saved("Downloading invoice", `${inv.id} · ${inv.amount}`)}
+                    onClick={saved("Downloading invoice", `${inv.id} — ${inv.amount}`)}
                   >
                     Download
                   </Button>

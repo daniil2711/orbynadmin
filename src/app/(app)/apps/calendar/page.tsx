@@ -136,7 +136,7 @@ export default function CalendarPage() {
     setMonthOffset(0); // events live in the base month — jump there so it shows
     setSelected(day);
     setAddOpen(false);
-    toast.success("Event added", { description: `${t} · Jul ${day}` });
+    toast.success("Event added", { description: `${t} — Jul ${day}` });
   }
 
   return (

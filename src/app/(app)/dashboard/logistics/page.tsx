@@ -175,7 +175,7 @@ const STATS = [
   { label: "Active Shipments", value: "1,284", change: 4.2, trend: "up" as const, hint: "18 dispatched today" },
   { label: "On-time Delivery", value: "94.6%", change: 1.8, trend: "up" as const, hint: "vs. 92.8% last month" },
   { label: "Fleet Utilization", value: "82%", change: 3.1, trend: "up" as const, hint: "142 of 173 vehicles active" },
-  { label: "Fuel Cost", value: "$48,920", change: 2.4, trend: "down" as const, hint: "$3.98 avg per gallon · July" },
+  { label: "Fuel Cost", value: "$48,920", change: 2.4, trend: "down" as const, hint: "$3.98 avg per gallon — July" },
 ];
 
 const shipmentBadge: Record<ShipmentStatus, string> = {
@@ -328,7 +328,7 @@ export default function LogisticsPage() {
     setOpen(false);
     resetForm();
     toast.success("Shipment created", {
-      description: `${ship.id} · ${from} to ${to}, assigned to ${driver}.`,
+      description: `${ship.id} — ${from} to ${to}, assigned to ${driver}.`,
     });
   }
 
@@ -483,7 +483,7 @@ export default function LogisticsPage() {
                         <DropdownMenuItem
                           onSelect={() =>
                             toast(`Tracking ${s.id}`, {
-                              description: `${s.origin} to ${s.destination} · ETA ${s.eta}.`,
+                              description: `${s.origin} to ${s.destination} — ETA ${s.eta}.`,
                             })
                           }
                         >

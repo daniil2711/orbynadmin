@@ -699,7 +699,7 @@ function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>
-                    {m.title} · {shortDate(m.date)}
+                    {m.title} — {shortDate(m.date)}
                   </TooltipContent>
                 </Tooltip>
               ))}
@@ -750,7 +750,7 @@ function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
                   <div className="w-56 shrink-0 border-r px-4 py-2">
                     <p className="truncate text-sm font-medium">{t.title}</p>
                     <p className="truncate text-[11px] text-muted-foreground">
-                      {t.id} · {firstName(t.assignee.name)}
+                      {t.id} — {firstName(t.assignee.name)}
                     </p>
                   </div>
                   <div className="relative h-11 flex-1">
@@ -767,7 +767,7 @@ function GanttView({ project, tasks }: { project: Project; tasks: Task[] }) {
                         </div>
                       </TooltipTrigger>
                       <TooltipContent>
-                        {t.title} · {shortDate(t.start)} – {shortDate(t.due)}
+                        {t.title} — {shortDate(t.start)} – {shortDate(t.due)}
                       </TooltipContent>
                     </Tooltip>
                   </div>
@@ -1081,7 +1081,7 @@ function OverviewView({
                   Budget spent
                 </span>
                 <span className="text-muted-foreground tabular-nums">
-                  {currency(project.spent)} of {currency(project.budget)} ·{" "}
+                  {currency(project.spent)} of {currency(project.budget)} —{" "}
                   {spentPct}%
                 </span>
               </div>

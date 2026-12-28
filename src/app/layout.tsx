@@ -16,9 +16,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: {
     default: "OrbynAdmin",
-    template: "%s · OrbynAdmin",
+    template: "%s — OrbynAdmin",
   },
   description:
     "A polished admin & SaaS dashboard template built with Next.js, Tailwind and shadcn/ui.",

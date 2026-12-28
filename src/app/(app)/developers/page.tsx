@@ -144,7 +144,7 @@ const eventOptions = [
 const usageTiles = [
   { label: "Requests today", value: "48,392", hint: "+8.1% vs. yesterday", icon: IconActivity },
   { label: "Error rate", value: "0.12%", hint: "12 failed of 48,392", icon: IconAlertTriangle },
-  { label: "Avg. latency", value: "142 ms", hint: "p95 · 310 ms", icon: IconBolt },
+  { label: "Avg. latency", value: "142 ms", hint: "p95 — 310 ms", icon: IconBolt },
 ];
 
 async function copyToClipboard(text: string, label: string) {

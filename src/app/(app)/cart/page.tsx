@@ -178,7 +178,7 @@ export default function CartPage() {
                             {line.name}
                           </Link>
                           <p className="text-xs text-muted-foreground">
-                            {line.category} · {line.id}
+                            {line.category} — {line.id}
                           </p>
                           <p className="text-sm text-muted-foreground tabular-nums">
                             {currency(line.price)} each
@@ -255,7 +255,7 @@ export default function CartPage() {
                 <dl className="space-y-3 text-sm">
                   <div className="flex items-center justify-between">
                     <dt className="text-muted-foreground">
-                      Subtotal · {itemCount} item{itemCount === 1 ? "" : "s"}
+                      Subtotal — {itemCount} item{itemCount === 1 ? "" : "s"}
                     </dt>
                     <dd className="font-medium tabular-nums">
                       {currency(subtotal)}
@@ -337,7 +337,7 @@ export default function CartPage() {
                   </Link>
                 </Button>
                 <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-                  <IconShieldCheck className="size-3.5" /> Secure checkout · 256-bit
+                  <IconShieldCheck className="size-3.5" /> Secure checkout — 256-bit
                   encryption
                 </p>
               </CardFooter>

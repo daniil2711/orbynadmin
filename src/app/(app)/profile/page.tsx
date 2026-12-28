@@ -103,7 +103,7 @@ export default function ProfilePage() {
                   <IconRosetteDiscountCheckFilled className="size-5 text-sky-500" />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {currentUser.role} · Product & Growth
+                  {currentUser.role} — Product & Growth
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground sm:justify-start">
                   <span className="flex items-center gap-1">

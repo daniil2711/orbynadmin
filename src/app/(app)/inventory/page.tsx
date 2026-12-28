@@ -171,7 +171,7 @@ function AdjustStock({
               : delta > 0
                 ? `+${delta} units`
                 : `${delta} units`}{" "}
-            · new level {draft}
+            — new level {draft}
           </p>
           <Button
             size="sm"
@@ -428,7 +428,7 @@ export default function InventoryPage() {
                   <SelectContent>
                     {rows.map((r) => (
                       <SelectItem key={r.id} value={r.id}>
-                        {r.name} · {r.id}
+                        {r.name} — {r.id}
                       </SelectItem>
                     ))}
                   </SelectContent>

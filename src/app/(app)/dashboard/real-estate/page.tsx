@@ -615,7 +615,7 @@ export default function RealEstatePage() {
                           <DropdownMenuItem
                             onSelect={() =>
                               toast("Editing listing", {
-                                description: `${l.address} · ${fmtFull(l.price)}`,
+                                description: `${l.address} — ${fmtFull(l.price)}`,
                               })
                             }
                           >
@@ -696,7 +696,7 @@ export default function RealEstatePage() {
                   type="button"
                   onClick={() =>
                     toast("Viewing details", {
-                      description: `${v.property} · ${v.client}`,
+                      description: `${v.property} — ${v.client}`,
                     })
                   }
                   className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-muted/50"

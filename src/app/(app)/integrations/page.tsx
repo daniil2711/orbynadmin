@@ -265,7 +265,7 @@ export default function IntegrationsPage() {
                   <div>
                     <DialogTitle>Connect {connecting.name}</DialogTitle>
                     <DialogDescription className="text-xs">
-                      {connecting.category} · authorize access to continue
+                      {connecting.category} — authorize access to continue
                     </DialogDescription>
                   </div>
                 </div>

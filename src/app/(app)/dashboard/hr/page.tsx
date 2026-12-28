@@ -275,7 +275,7 @@ export default function HRPage() {
       prev.map((t) => (t.id === item.id ? { ...t, approved: true } : t))
     );
     toast.success("Time-off approved", {
-      description: `${item.name} · ${item.type} (${item.dates}).`,
+      description: `${item.name} — ${item.type} (${item.dates}).`,
     });
   }
 
@@ -475,7 +475,7 @@ export default function HRPage() {
                           <DropdownMenuItem
                             onSelect={() =>
                               toast(`Opening ${h.name}'s profile`, {
-                                description: `${h.role} · ${h.dept}`,
+                                description: `${h.role} — ${h.dept}`,
                               })
                             }
                           >

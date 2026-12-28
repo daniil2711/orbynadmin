@@ -493,7 +493,7 @@ export default function TeamPage() {
                             <div className="min-w-0">
                               <p className="font-medium">{m.name}</p>
                               <p className="truncate text-xs text-muted-foreground">
-                                {m.role} · {m.email}
+                                {m.role} — {m.email}
                               </p>
                             </div>
                           </div>
@@ -572,7 +572,7 @@ export default function TeamPage() {
                       {invite.email}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {invite.role} · Invited by {invite.invitedBy} ·{" "}
+                      {invite.role} — Invited by {invite.invitedBy} —{" "}
                       {invite.sent}
                     </p>
                   </div>

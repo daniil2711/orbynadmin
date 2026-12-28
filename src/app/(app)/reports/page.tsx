@@ -387,7 +387,7 @@ export default function ReportsPage() {
                       <DropdownMenuItem
                         onSelect={() =>
                           toast.success("Running report", {
-                            description: `${r.name} · ${range}`,
+                            description: `${r.name} — ${range}`,
                           })
                         }
                       >

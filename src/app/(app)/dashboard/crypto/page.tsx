@@ -237,7 +237,7 @@ export default function CryptoPage() {
       value: best.symbol,
       change: best.change24h,
       trend: "up" as const,
-      hint: `${best.name} · 24h`,
+      hint: `${best.name} — 24h`,
     },
     {
       label: "Staking Rewards",
@@ -564,7 +564,7 @@ export default function CryptoPage() {
                         <div className="min-w-0">
                           <p className="font-medium whitespace-nowrap">{a.name}</p>
                           <p className="text-xs text-muted-foreground whitespace-nowrap">
-                            {a.symbol} · {a.chain}
+                            {a.symbol} — {a.chain}
                           </p>
                         </div>
                       </div>
@@ -668,7 +668,7 @@ export default function CryptoPage() {
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
                       {t.detail ?? `${t.time}`}
-                      {t.detail ? ` · ${t.time}` : ""}
+                      {t.detail ? ` — ${t.time}` : ""}
                     </p>
                   </div>
                   <div className="shrink-0 text-right">

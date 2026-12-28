@@ -300,7 +300,7 @@ export default function RolesPage() {
     setPerms((prev) => ({ ...prev, [key]: next }));
     const group = GROUPS.find((g) => g.id === groupId);
     toast.success(next ? "Permission granted" : "Permission revoked", {
-      description: `${roleName} · ${action} ${group?.label}`,
+      description: `${roleName} — ${action} ${group?.label}`,
     });
   }
 
@@ -314,7 +314,7 @@ export default function RolesPage() {
     });
     const group = GROUPS.find((g) => g.id === groupId);
     toast.success(next ? "Full access granted" : "Access revoked", {
-      description: `${roleName} · ${group?.label}`,
+      description: `${roleName} — ${group?.label}`,
     });
   }
 

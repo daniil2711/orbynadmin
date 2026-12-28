@@ -322,7 +322,7 @@ export default function ContactsPage() {
                     <div className="min-w-0">
                       <p className="truncate font-medium">{c.name}</p>
                       <p className="truncate text-xs text-muted-foreground">
-                        {c.role} · {c.company}
+                        {c.role} — {c.company}
                       </p>
                     </div>
                   </div>

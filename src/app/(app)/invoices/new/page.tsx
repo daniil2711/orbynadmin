@@ -97,8 +97,8 @@ export default function NewInvoicePage() {
     e.preventDefault();
     toast.success("Invoice created", {
       description: client
-        ? `Draft saved for ${client} · ${usd(total)}`
-        : `Draft saved · ${usd(total)}`,
+        ? `Draft saved for ${client} — ${usd(total)}`
+        : `Draft saved — ${usd(total)}`,
     });
     router.push("/invoices");
   }

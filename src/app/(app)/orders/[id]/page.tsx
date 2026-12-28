@@ -217,7 +217,7 @@ export default async function OrderDetailPage({
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
-              Placed {longDate(order.date)} · {totalQty} item{totalQty === 1 ? "" : "s"} · {usd(amount)}
+              Placed {longDate(order.date)} — {totalQty} item{totalQty === 1 ? "" : "s"} — {usd(amount)}
             </p>
           </div>
         </div>
@@ -400,13 +400,13 @@ export default async function OrderDetailPage({
                   <p className="font-medium">{order.method}</p>
                   {isCard ? (
                     <p className="text-sm text-muted-foreground tabular-nums">
-                      •••• •••• •••• {last4} · Exp {expMonth}/27
+                      •••• •••• •••• {last4} — Exp {expMonth}/27
                     </p>
                   ) : order.method === "PayPal" ? (
                     <p className="truncate text-sm text-muted-foreground">{email}</p>
                   ) : (
                     <p className="text-sm text-muted-foreground tabular-nums">
-                      Device account · •••• {last4}
+                      Device account — •••• {last4}
                     </p>
                   )}
                 </div>
@@ -497,7 +497,7 @@ export default async function OrderDetailPage({
 
               {order.status === "Refunded" && (
                 <div className="mt-1 rounded-md bg-slate-500/10 px-3 py-2 text-xs text-slate-600 dark:text-slate-400">
-                  Refunded {longDate(addDays(order.date, 6))} · {usd(amount)} returned to {order.method}.
+                  Refunded {longDate(addDays(order.date, 6))} — {usd(amount)} returned to {order.method}.
                 </div>
               )}
               {order.status === "Failed" && (

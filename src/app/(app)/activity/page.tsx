@@ -131,7 +131,7 @@ const events: Event[] = [
     message: "for",
     target: "INV-2043",
     href: "/invoices",
-    meta: "from Northwind · $1,296.00",
+    meta: "from Northwind — $1,296.00",
     time: "1 hour ago",
   },
   {
@@ -154,7 +154,7 @@ const events: Event[] = [
     message: "",
     target: "web-app v2.14.0",
     href: "#",
-    meta: "deployed to production · 3m 12s",
+    meta: "deployed to production — 3m 12s",
     time: "2 hours ago",
   },
   {
@@ -212,7 +212,7 @@ const events: Event[] = [
     message: "",
     target: "INV-2048",
     href: "/invoices",
-    meta: "to Aperture · due Aug 12",
+    meta: "to Aperture — due Aug 12",
     time: "11:05 AM",
   },
   {
@@ -268,7 +268,7 @@ const events: Event[] = [
     message: "for",
     target: "INV-2045",
     href: "/invoices",
-    meta: "from Vertex Labs · $2,430.00",
+    meta: "from Vertex Labs — $2,430.00",
     time: "Sun 6:02 PM",
   },
   {

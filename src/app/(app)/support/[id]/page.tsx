@@ -131,7 +131,7 @@ export default async function TicketDetailPage({
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground tabular-nums">
-            {ticket.id} · Opened {formatDate(ticket.created)} ·{" "}
+            {ticket.id} — Opened {formatDate(ticket.created)} —{" "}
             {ticket.category}
           </p>
         </div>
@@ -145,7 +145,7 @@ export default async function TicketDetailPage({
               <CardTitle className="flex items-center gap-2 text-base">
                 <IconMessageCircle className="size-4" /> Conversation
                 <span className="text-sm font-normal text-muted-foreground">
-                  · {ticket.messages.length} messages
+                  — {ticket.messages.length} messages
                 </span>
               </CardTitle>
             </CardHeader>

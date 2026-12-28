@@ -132,7 +132,7 @@ function AvatarStack({
           </TooltipTrigger>
           <TooltipContent>
             {m.name}
-            {i === 0 ? " · Lead" : ` · ${m.role}`}
+            {i === 0 ? " — Lead" : ` — ${m.role}`}
           </TooltipContent>
         </Tooltip>
       ))}
@@ -225,7 +225,7 @@ function ProjectCard({
       <Card className="relative gap-0 overflow-hidden py-0 transition-shadow hover:shadow-md">
         <span className="absolute inset-x-0 top-0 h-1 bg-muted-foreground/20" />
         <CardContent className="space-y-4 p-5 pt-6">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-start gap-3">
               <span className="mt-1 flex size-9 shrink-0 items-center justify-center rounded-lg bg-foreground text-xs font-semibold text-background">
                 {project.key.slice(0, 2)}
@@ -314,7 +314,7 @@ function ProjectRow({
             {project.name}
           </p>
           <p className="truncate text-xs text-muted-foreground">
-            <span className="font-mono">{project.key}</span> · {project.category}
+            <span className="font-mono">{project.key}</span> — {project.category}
           </p>
         </div>
       </div>
@@ -497,7 +497,7 @@ function AddProjectDialog({
                 <SelectContent>
                   {team.map((m) => (
                     <SelectItem key={m.id} value={m.id}>
-                      {m.name} · {m.role}
+                      {m.name} — {m.role}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -563,7 +563,7 @@ export default function ProjectsPage() {
     };
     setItems((prev) => [project, ...prev]);
     toast.success("Project created", {
-      description: `${project.key} · ${project.name}`,
+      description: `${project.key} — ${project.name}`,
     });
   }
 

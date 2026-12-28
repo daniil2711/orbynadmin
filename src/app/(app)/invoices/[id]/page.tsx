@@ -74,7 +74,7 @@ export default async function InvoiceDetailPage({
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
-              Issued {longDate(invoice.issued)} · Due {longDate(invoice.due)}
+              Issued {longDate(invoice.issued)} — Due {longDate(invoice.due)}
             </p>
           </div>
         </div>

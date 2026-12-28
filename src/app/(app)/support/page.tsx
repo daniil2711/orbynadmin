@@ -198,7 +198,7 @@ export default function SupportPage() {
     setOpen(false);
     setTab("all");
     toast.success("Ticket created", {
-      description: `${id} · “${subject}” was added to the queue.`,
+      description: `${id} — “${subject}” was added to the queue.`,
     });
   }
 
@@ -366,7 +366,7 @@ export default function SupportPage() {
                           {t.subject}
                         </Link>
                         <p className="text-xs text-muted-foreground tabular-nums">
-                          {t.id} · {t.category}
+                          {t.id} — {t.category}
                         </p>
                       </div>
                     </TableCell>

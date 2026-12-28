@@ -294,7 +294,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     };
     setTasks((prev) => [task, ...prev]);
     toast.success("Task created", {
-      description: `${id} · ${input.title} → ${input.status}`,
+      description: `${id} — ${input.title} → ${input.status}`,
     });
   }
 
@@ -356,9 +356,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                   <IconCalendarDue className="size-4" />
                   {formatDate(project.start)} – {formatDate(project.due)}
                 </span>
-                <span>·</span>
                 <span>{project.category}</span>
-                <span>·</span>
                 <span className="tabular-nums">
                   {project.taskCounts.done}/{project.taskCounts.total} tasks done
                 </span>

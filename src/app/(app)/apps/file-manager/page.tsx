@@ -731,7 +731,6 @@ function FileCard({
           </p>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
             <span>{metaText(file)}</span>
-            <span className="text-muted-foreground/40">·</span>
             <span>{formatDate(file.modified)}</span>
           </div>
         </div>

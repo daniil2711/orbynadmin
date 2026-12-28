@@ -194,7 +194,7 @@ export default async function CustomerDetailPage({
               </Badge>
             </div>
             <p className="text-sm text-muted-foreground">
-              {customer.company} · Customer since {formatDate(customer.joined)}
+              {customer.company} — Customer since {formatDate(customer.joined)}
             </p>
           </div>
         </div>
@@ -225,7 +225,7 @@ export default async function CustomerDetailPage({
                     {customer.name}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {role} · {customer.company}
+                    {role} — {customer.company}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {customer.email}
@@ -433,7 +433,7 @@ export default async function CustomerDetailPage({
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{o.product}</p>
                     <p className="text-xs text-muted-foreground tabular-nums">
-                      {o.id} · {o.date}
+                      {o.id} — {o.date}
                     </p>
                   </div>
                   <span className="font-medium tabular-nums">${o.amount}</span>

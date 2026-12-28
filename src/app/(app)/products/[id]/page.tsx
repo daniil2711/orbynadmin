@@ -222,7 +222,7 @@ export default async function ProductDetailPage({
           <div className="space-y-2">
             <h1 className="text-3xl font-semibold tracking-tight">{product.name}</h1>
             <p className="text-sm text-muted-foreground">
-              by <span className="font-medium text-foreground">{brand}</span> · SKU {product.id}
+              by <span className="font-medium text-foreground">{brand}</span> — SKU {product.id}
             </p>
           </div>
 
@@ -258,7 +258,7 @@ export default async function ProductDetailPage({
                 <span className="font-medium text-emerald-600 dark:text-emerald-400">
                   {product.stock} in stock
                 </span>
-                <span className="text-muted-foreground">· ready to ship</span>
+                <span className="text-muted-foreground">— ready to ship</span>
               </>
             ) : (
               <span className="font-medium text-rose-600 dark:text-rose-400">

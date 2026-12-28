@@ -719,8 +719,7 @@ export default function AiChatPage() {
                 </div>
               </div>
               <p className="mt-2 text-center text-xs text-muted-foreground">
-                OrbynAdmin AI can make mistakes. Check important info before relying on
-                it.
+                Демо. Ответы заготовлены, нейросеть не подключена.
               </p>
             </div>
           </div>

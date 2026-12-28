@@ -119,7 +119,7 @@ const zones = [
     tint: "bg-emerald-500/10",
     description: "Contiguous US ground shipping",
     estimate: "2–5 business days",
-    carriers: "USPS · UPS Ground",
+    carriers: "USPS — UPS Ground",
     range: "$4.99 – $12.99",
     rates: [
       { label: "Standard", price: "$4.99" },
@@ -134,7 +134,7 @@ const zones = [
     tint: "bg-blue-500/10",
     description: "Worldwide delivery with tracking",
     estimate: "7–21 business days",
-    carriers: "DHL · FedEx International",
+    carriers: "DHL — FedEx International",
     range: "$18.00 – $60.00",
     rates: [
       { label: "Economy", price: "$18.00" },
@@ -149,7 +149,7 @@ const zones = [
     tint: "bg-violet-500/10",
     description: "Overnight and 2-day guaranteed",
     estimate: "1–2 business days",
-    carriers: "FedEx · UPS Air",
+    carriers: "FedEx — UPS Air",
     range: "$24.99 – $45.00",
     rates: [
       { label: "2-Day", price: "$24.99" },
@@ -314,7 +314,7 @@ export default function ShippingPage() {
                           <DropdownMenuItem
                             onSelect={() =>
                               toast("Opening tracking", {
-                                description: `${s.carrier} · ${s.tracking}`,
+                                description: `${s.carrier} — ${s.tracking}`,
                               })
                             }
                           >

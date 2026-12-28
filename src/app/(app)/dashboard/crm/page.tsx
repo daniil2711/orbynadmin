@@ -246,13 +246,13 @@ export default function CrmPage() {
         ))}
       </div>
 
-      <Card>
+      <Card className="min-w-0 w-full">
         <CardHeader>
           <CardTitle>Deals Pipeline</CardTitle>
           <CardDescription>Open opportunities by stage</CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4">
+        <CardContent className="min-w-0 w-full">
+          <div className="relative flex max-w-full gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4">
             {stages.map((stage) => {
               const stageDeals = dealsForStage(stage.key);
               return (

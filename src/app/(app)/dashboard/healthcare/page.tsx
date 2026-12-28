@@ -461,7 +461,7 @@ export default function HealthcarePage() {
                     <TableCell className="whitespace-nowrap">{a.department}</TableCell>
                     <TableCell className="whitespace-nowrap tabular-nums">
                       <span className="font-medium">{a.date}</span>
-                      <span className="text-muted-foreground"> · {a.time}</span>
+                      <span className="text-muted-foreground"> — {a.time}</span>
                     </TableCell>
                     <TableCell>
                       <Badge variant="secondary" className={STATUS_CLS[a.status]}>
@@ -480,7 +480,7 @@ export default function HealthcarePage() {
                           <DropdownMenuItem
                             onSelect={() =>
                               toast("Opening patient record", {
-                                description: `${a.patient} · ${a.department}`,
+                                description: `${a.patient} — ${a.department}`,
                               })
                             }
                           >

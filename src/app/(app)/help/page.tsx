@@ -120,7 +120,7 @@ export default function HelpPage() {
           <ClickToast
             key={cat.title}
             message={`${cat.title}`}
-            description={`${cat.count} articles · ${cat.desc}`}
+            description={`${cat.count} articles — ${cat.desc}`}
             className="group text-left"
           >
             <Card className="h-full transition-colors hover:border-primary/40 hover:bg-muted/40">
@@ -154,7 +154,7 @@ export default function HelpPage() {
               <ClickToast
                 key={a.title}
                 message={a.title}
-                description={`${a.category} · ${a.read}`}
+                description={`${a.category} — ${a.read}`}
                 className="flex w-full items-center gap-4 py-3.5 text-left first:pt-0 last:pb-0"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-muted">
@@ -163,7 +163,7 @@ export default function HelpPage() {
                 <div className="min-w-0 space-y-0.5">
                   <p className="truncate text-sm font-medium">{a.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {a.category} · {a.read}
+                    {a.category} — {a.read}
                   </p>
                 </div>
                 <IconArrowRight className="ml-auto size-4 shrink-0 text-muted-foreground" />
